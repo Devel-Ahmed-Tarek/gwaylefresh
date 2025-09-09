@@ -6,6 +6,278 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Cairo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary: #22c55e;
+    --color-dark-green: #1a5f1a;
+    --color-light-green: #f0fdf4;
+    --color-orange: #f97316;
+    --color-yellow: #fbbf24;
+    --color-pink: #fce7f3;
+}
+
+/* Custom Styles for Gwayle Fresh */
+body {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+
+/* Top Bar */
+.top-bar {
+    @apply bg-green-800 text-white py-2 text-sm;
+}
+
+.top-bar .container {
+    @apply max-w-7xl mx-auto px-5 flex justify-between items-center;
+}
+
+.social-links {
+    @apply flex gap-4;
+}
+
+.social-links a {
+    @apply text-white w-8 h-8 flex items-center justify-center rounded-full bg-white bg-opacity-10 hover: bg-opacity-20 transition-all;
+}
+
+.promo-text {
+    @apply flex-1 text-center;
+}
+
+.contact-info {
+    @apply text-white;
+}
+
+/* Main Header */
+.main-header {
+    @apply bg-white shadow-lg py-4;
+}
+
+.main-header .container {
+    @apply max-w-7xl mx-auto px-5 flex items-center justify-between;
+}
+
+.logo-section {
+    @apply flex items-center gap-4;
+}
+
+.logo-text {
+    @apply text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent;
+}
+
+.menu-toggle {
+    @apply bg-transparent border-none text-xl text-gray-800 cursor-pointer p-2;
+}
+
+.search-container {
+    @apply flex-1 max-w-lg mx-8 relative flex items-center bg-gray-100 rounded-full p-2;
+}
+
+.search-btn {
+    @apply bg-green-500 text-white border-none rounded-full w-10 h-10 flex items-center justify-center cursor-pointer ml-2;
+}
+
+.search-input {
+    @apply flex-1 border-none bg-transparent px-4 text-base outline-none text-gray-800;
+}
+
+.search-input::placeholder {
+    @apply text-gray-400;
+}
+
+.category-dropdown {
+    @apply bg-transparent border-none text-gray-500 text-sm cursor-pointer px-4 border-r border-gray-300 mr-2;
+}
+
+.nav-links {
+    @apply flex gap-6 items-center;
+}
+
+.nav-links a {
+    @apply text-gray-800 no-underline font-medium transition-colors text-base hover: text-green-500;
+}
+
+.user-actions {
+    @apply flex gap-4 items-center;
+}
+
+.action-btn {
+    @apply w-10 h-10 border-none bg-transparent text-gray-800 text-xl cursor-pointer relative transition-colors flex items-center justify-center hover: text-green-500;
+}
+
+.cart-badge {
+    @apply absolute -top-1 -right-1 bg-green-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center font-semibold;
+}
+
+/* Hero Section */
+.hero-section {
+    @apply bg-gradient-to-br from-yellow-400 via-orange-500 to-orange-600 py-16 relative overflow-hidden;
+}
+
+.hero-content {
+    @apply max-w-7xl mx-auto px-5 grid grid-cols-1 lg: grid-cols-2 gap-16 items-center relative z-10;
+}
+
+.hero-title-main {
+    @apply text-white block text-5xl font-bold leading-tight drop-shadow-lg;
+}
+
+.hero-title-fruits {
+    @apply text-white block text-5xl font-bold leading-tight drop-shadow-lg;
+}
+
+.hero-title-vegetables {
+    @apply text-green-500 block text-5xl font-bold leading-tight drop-shadow-lg;
+}
+
+.hero-buttons {
+    @apply flex gap-5 mb-10;
+}
+
+.btn-primary {
+    @apply bg-orange-500 text-white px-8 py-4 border-none rounded-full text-lg font-semibold cursor-pointer transition-all no-underline inline-block hover: bg-orange-600 hover:-translate-y-1;
+}
+
+.btn-secondary {
+    @apply bg-white text-orange-500 px-8 py-4 border-none rounded-full text-lg font-semibold cursor-pointer transition-all no-underline inline-block hover: bg-gray-100 hover:-translate-y-1;
+}
+
+.reviews-section {
+    @apply flex items-center gap-4 mb-5;
+}
+
+.review-text {
+    @apply text-gray-800 font-semibold text-base;
+}
+
+.customer-avatars {
+    @apply flex gap-1;
+}
+
+.avatar {
+    @apply w-8 h-8 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 border-2 border-white;
+}
+
+.stats {
+    @apply flex flex-col gap-1;
+}
+
+.stat-item {
+    @apply text-gray-800 font-semibold text-sm;
+}
+
+/* Shopping Basket */
+.shopping-basket {
+    @apply relative w-80 h-64 mx-auto;
+}
+
+.basket-handle {
+    @apply absolute -top-5 left-1/2 transform -translate-x-1/2 w-20 h-5 bg-amber-800 rounded-t-lg border-4 border-amber-900;
+}
+
+.basket-content {
+    @apply absolute bottom-0 left-0 right-0 h-52 bg-amber-800 rounded-b-2xl border-4 border-amber-900 overflow-hidden flex flex-wrap items-end justify-center pt-5 px-3 pb-3;
+}
+
+.produce-item {
+    @apply absolute rounded-full;
+}
+
+.carrot {
+    @apply w-5 h-16 bg-orange-500 rounded-lg bottom-5 right-12 transform -rotate-12;
+}
+
+.pepper {
+    @apply w-6 h-6 bg-yellow-400 bottom-8 right-20;
+}
+
+.broccoli {
+    @apply w-8 h-8 bg-green-600 bottom-6 left-16 rounded-2xl rounded-b-sm;
+}
+
+.tomato {
+    @apply w-5 h-5 bg-red-500 bottom-10 left-8;
+}
+
+.zucchini {
+    @apply w-4 h-10 bg-green-300 rounded-lg bottom-5 left-3 transform rotate-12;
+}
+
+.garlic {
+    @apply w-4 h-4 bg-yellow-100 bottom-9 left-1;
+}
+
+.peppercorns {
+    @apply absolute w-1 h-1 bg-black rounded-full bottom-3 left-5;
+    box-shadow:
+        10px 5px 0 #000,
+        20px 10px 0 #000,
+        30px 5px 0 #000,
+        40px 15px 0 #000;
+}
+
+/* Features Section */
+.features-section {
+    @apply py-16 bg-white;
+}
+
+.features-grid {
+    @apply max-w-7xl mx-auto px-5 grid grid-cols-1 md: grid-cols-3 gap-10;
+}
+
+.feature-card {
+    @apply bg-green-50 p-10 rounded-2xl text-center transition-transform hover: -translate-y-2;
+}
+
+.feature-icon {
+    @apply w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-5 text-white text-2xl;
+}
+
+.feature-card h3 {
+    @apply text-xl font-bold text-gray-800 mb-4;
+}
+
+.feature-card p {
+    @apply text-gray-500 leading-relaxed;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .hero-content {
+        @apply grid-cols-1 text-center;
+    }
+
+    .search-container {
+        @apply mx-0 max-w-full;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header .container {
+        @apply flex-col gap-5;
+    }
+
+    .nav-links {
+        @apply hidden;
+    }
+
+    .hero-title-main,
+    .hero-title-fruits,
+    .hero-title-vegetables {
+        @apply text-4xl;
+    }
+
+    .features-grid {
+        @apply grid-cols-1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-title-main,
+    .hero-title-fruits,
+    .hero-title-vegetables {
+        @apply text-3xl;
+    }
 }

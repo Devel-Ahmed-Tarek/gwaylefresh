@@ -31,6 +31,7 @@ return new class extends Migration
             $table->boolean('is_organic')->default(false);
             $table->decimal('rating', 3, 2)->default(0);
             $table->integer('review_count')->default(0);
+            $table->integer('sort_order')->default(0);
             $table->json('nutritional_info')->nullable(); // معلومات غذائية
             $table->string('origin')->nullable();         // المنشأ
             $table->timestamps();

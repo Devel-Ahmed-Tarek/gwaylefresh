@@ -49,3 +49,6 @@ Route::prefix('api')->group(function () {
     Route::get('/cart/summary', [CartController::class, 'getCartSummary']);
     Route::post('/cart/calculate-delivery', [CartController::class, 'calculateDeliveryFee']);
 });
+
+// Include admin routes
+require __DIR__ . '/admin.php';

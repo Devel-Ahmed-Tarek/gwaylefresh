@@ -7,471 +7,593 @@
     <title>وجهتك الأولى لشراء الفواكه والخضروات الطازجة</title>
     <meta name="description" content="متجر إلكتروني متخصص في بيع الفواكه والخضروات الطازجة مع توصيل سريع ومجاني">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'cairo': ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        'primary': '#22c55e',
-                        'secondary': '#f97316',
-                        'accent': '#84cc16',
-                    }
-                }
-            }
-        }
-    </script>
-
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-        }
-
-        .hero-bg {
-            background: linear-gradient(135deg, #22c55e 0%, #84cc16 100%);
-        }
-
-        .product-card {
-            transition: all 0.3s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .category-item {
-            transition: all 0.3s ease;
-        }
-
-        .category-item:hover {
-            transform: scale(1.05);
-        }
-    </style>
+    <!-- Vite CSS -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-gray-50 font-cairo">
-    <!-- Header -->
-    <header class="bg-white shadow-lg sticky top-0 z-50">
-        <!-- Top Bar -->
-        <div class="bg-primary text-white py-2">
-            <div class="container mx-auto px-4 flex justify-between items-center text-sm">
-                <div class="flex items-center space-x-4 space-x-reverse">
-                    <span><i class="fas fa-phone ml-1"></i> تواصل معنا: 010054354</span>
-                </div>
-                <div class="flex items-center space-x-4 space-x-reverse">
-                    <span>سجل معنا الآن واحصل على عروض وخصومات تصل حتى 125%</span>
-                </div>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="promo-text">
+                <span>سجل معنا الآن واحصل علي عروض وخصومات تصل حتي 25%</span>
+            </div>
+            <div class="contact-info">
+                <span>تواصل معنا 010054254</span>
             </div>
         </div>
+    </div>
 
-        <!-- Main Header -->
-        <div class="container mx-auto px-4 py-4">
-            <div class="flex items-center justify-between">
-                <!-- Logo -->
-                <div class="flex items-center space-x-3 space-x-reverse">
-                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-                        <i class="fas fa-leaf text-white text-xl"></i>
-                    </div>
-                    <span class="text-2xl font-bold text-gray-800">جوايل فرش</span>
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">
+                    <span class="logo-text">Logoipsum</span>
                 </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
 
-                <!-- Search Bar -->
-                <div class="flex-1 max-w-2xl mx-8">
-                    <div class="relative">
-                        <input type="text" placeholder="ابحث عن العناصر"
-                            class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-                        <button class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                            <i class="fas fa-search"></i>
-                        </button>
-                    </div>
-                </div>
+            <div class="search-container">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <input type="text" class="search-input" placeholder="ابحث عن العناصر">
+                <button class="category-dropdown">
+                    جمع الفئات <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
 
-                <!-- Navigation -->
-                <nav class="hidden lg:flex items-center space-x-6 space-x-reverse">
-                    <a href="{{ route('home') }}" class="text-gray-700 hover:text-primary font-medium">الرئيسية</a>
-                    <a href="{{ route('products.index') }}"
-                        class="text-gray-700 hover:text-primary font-medium">الفواكه</a>
-                    <a href="{{ route('products.index') }}"
-                        class="text-gray-700 hover:text-primary font-medium">الخضروات</a>
-                    <a href="#" class="text-gray-700 hover:text-primary font-medium">تخفيضات</a>
-                    <a href="{{ route('about') }}" class="text-gray-700 hover:text-primary font-medium">نبذة عنا</a>
-                    <a href="{{ route('contact') }}" class="text-gray-700 hover:text-primary font-medium">تواصل معنا</a>
-                </nav>
+            <nav class="nav-links">
+                <a href="#">الرئيسية</a>
+                <a href="#">الفاكة</a>
+                <a href="#">الخضروات</a>
+                <a href="#">تخفيضات</a>
+                <a href="#">نبذه عنا</a>
+                <a href="#">تواصل معنا</a>
+            </nav>
 
-                <!-- User Actions -->
-                <div class="flex items-center space-x-4 space-x-reverse">
-                    <button class="p-2 text-gray-700 hover:text-primary">
-                        <i class="fas fa-user text-xl"></i>
-                    </button>
-                    <button class="p-2 text-gray-700 hover:text-primary">
-                        <i class="fas fa-heart text-xl"></i>
-                    </button>
-                    <button class="p-2 text-gray-700 hover:text-primary relative">
-                        <i class="fas fa-shopping-cart text-xl"></i>
-                        <span
-                            class="absolute -top-1 -right-1 bg-secondary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
-                    </button>
-                </div>
+            <div class="user-actions">
+                <button class="action-btn">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-badge">0</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">1</span>
+                </button>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero-bg py-20">
-        <div class="container mx-auto px-4">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="text-white">
-                    <h1 class="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
-                        وجهتك الأولى لشراء الفواكه والخضروات الطازجة
-                    </h1>
-                    <p class="text-xl mb-8 opacity-90">
-                        منتجات طازجة مختارة بعناية، توصيل سريع ومجاني، جودة 100% مضمونة
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <button
-                            class="bg-secondary hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
-                            ابدأ التسوق
-                        </button>
-                        <button
-                            class="bg-white hover:bg-gray-100 text-primary px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
-                            انضم إلينا
-                        </button>
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    <span class="hero-title-main">وجهتك الأولي لشراء</span>
+                    <span class="hero-title-fruits">الفواحة</span>
+                    <span class="hero-title-vegetables">و الخضروات الطازجة</span>
+                </h1>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">ابدأ التسوق</a>
+                    <a href="#" class="btn-secondary">انضم إلينا</a>
+                </div>
+                <div class="customer-reviews">
+                    <div class="reviews-section">
+                        <span class="review-text">تقيمات بعض العملاء</span>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="customer-avatars">
+                            <div class="avatar"></div>
+                            <div class="avatar"></div>
+                            <div class="avatar"></div>
+                            <div class="avatar"></div>
+                            <div class="avatar"></div>
+                        </div>
                     </div>
-
-                    <!-- Customer Reviews -->
-                    <div class="mt-12 flex items-center space-x-6 space-x-reverse">
-                        <div class="flex items-center space-x-2 space-x-reverse">
-                            <div class="flex text-yellow-400">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <span class="text-lg font-semibold">4.9</span>
-                        </div>
-                        <div class="text-right">
-                            <div class="font-semibold">أكثر من 9K+ العملاء السعداء</div>
-                            <div class="text-sm opacity-80">أكثر من 19K منتج متنوع</div>
-                        </div>
+                    <div class="stats">
+                        <span class="stat-item">أكثر من 9K+ العملاء السعداء</span>
+                        <span class="stat-item">أكثر من 19K+ أنواع متنوعة</span>
                     </div>
                 </div>
-
-                <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="فواكه وخضروات طازجة" class="rounded-2xl shadow-2xl">
+            </div>
+            <div class="hero-image">
+                <div class="shopping-basket">
+                    <div class="basket-handle"></div>
+                    <div class="basket-content">
+                        <div class="produce-item carrot"></div>
+                        <div class="produce-item pepper"></div>
+                        <div class="produce-item broccoli"></div>
+                        <div class="produce-item tomato"></div>
+                        <div class="produce-item zucchini"></div>
+                        <div class="produce-item garlic"></div>
+                        <div class="peppercorns"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
-                <div class="bg-orange-50 p-8 rounded-xl text-center">
-                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-undo text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-3">لك حقية إسترجاع التالف</h3>
-                    <p class="text-gray-600">نضمن لك حق إرجاع أي منتج تالف أو غير مطابق للمواصفات مع ضمان استرداد أو
-                        استبدال فوري</p>
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-undo"></i>
                 </div>
-
-                <!-- Feature 2 -->
-                <div class="bg-green-50 p-8 rounded-xl text-center">
-                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-leaf text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-3">جودة 100%</h3>
-                    <p class="text-gray-600">نضمن لك منتجات طازجة مختارة بعناية فائقة مع أعلى معايير الجودة والطعم
-                        الطبيعي الصحي</p>
+                <h3>لك حقية إسترجاع التالف</h3>
+                <p>نضمن لك استرجاع أي منتج تالف أو غير مطابق للمواصفات</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
                 </div>
+                <h3>جودة 100%</h3>
+                <p>نقدم لك أفضل الفواكه والخضروات الطازجة من مصادر موثوقة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>توصيل مجاني</h3>
+                <p>توصيل مجاني لجميع الطلبات مع ضمان وصولها في أفضل حال</p>
+            </div>
+        </div>
+    </section>
 
-                <!-- Feature 3 -->
-                <div class="bg-accent-50 p-8 rounded-xl text-center">
-                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-truck text-white text-2xl"></i>
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="section-header">
+            <h2 class="section-title">فئات شائعة</h2>
+            <a href="#" class="view-all-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="categories-grid">
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <div class="category-name">تفاح بلدي</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-pepper-hot"></i>
+                </div>
+                <div class="category-name">بصل أحمر</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-banana"></i>
+                </div>
+                <div class="category-name">موز</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="category-name">طماطم</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-peach"></i>
+                </div>
+                <div class="category-name">خوخ</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-pepper-hot"></i>
+                </div>
+                <div class="category-name">فلفل حار</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-potato"></i>
+                </div>
+                <div class="category-name">بطاطس</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-grapes"></i>
+                </div>
+                <div class="category-name">عنب أحمر</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offer Section -->
+    <section class="special-offer-section">
+        <div class="offer-content">
+            <div class="offer-text">
+                <h2>عرض التوفير</h2>
+                <p>عرض خاص على الخوخ والتفاح الطازج! جودة ممتازة بطعم لذيذ وسعر يوفر لك أكثر..</p>
+                <div class="countdown-timer">
+                    <div class="timer-item">20</div>
+                    <div class="timer-item">55</div>
+                    <div class="timer-item">60</div>
+                </div>
+                <a href="#" class="btn-primary">تسوق الآن</a>
+            </div>
+            <div class="offer-image">
+                <img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                    alt="عرض خاص">
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                        alt="برتقال">
+                    <div class="discount-badge">-20%</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">برتقال</h3>
+                    <div class="product-rating">
+                        <div class="stars-small">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(4)</span>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-3">توصيل مجاني</h3>
-                    <p class="text-gray-600">نوفر لك منتجات طازجة مختارة مع خدمة توصيل سريعة ومجانية مع ضمان إرجاع
-                        المنتج في حالة التلف</p>
+                    <div class="product-price">
+                        <span class="price-current">$11.10</span>
+                        <span class="price-original">$13.90</span>
+                    </div>
+                    <button class="add-to-cart-btn">إضافة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                        alt="طماطم">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">طماطم</h3>
+                    <div class="product-rating">
+                        <div class="stars-small">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(10)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="price-current">$11.10</span>
+                    </div>
+                    <button class="add-to-cart-btn">إضافة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                        alt="بطاطس">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">بطاطس</h3>
+                    <div class="product-rating">
+                        <div class="stars-small">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(10)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="price-current">$11.10</span>
+                    </div>
+                    <button class="add-to-cart-btn">إضافة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                        alt="موز">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">موز</h3>
+                    <div class="product-rating">
+                        <div class="stars-small">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(10)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="price-current">$11.10</span>
+                    </div>
+                    <button class="add-to-cart-btn">إضافة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                        alt="بصل أحمر">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">بصل أحمر</h3>
+                    <div class="product-rating">
+                        <div class="stars-small">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(10)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="price-current">$11.10</span>
+                    </div>
+                    <button class="add-to-cart-btn">إضافة</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Popular Categories -->
-    <section class="py-16 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <div class="flex items-center justify-between mb-12">
-                <h2 class="text-3xl font-bold text-gray-800">فئات شائعة</h2>
-                <a href="{{ route('products.index') }}"
-                    class="text-primary hover:text-green-600 font-medium flex items-center">
-                    عرض جميع الفئات
-                    <i class="fas fa-arrow-left mr-2"></i>
-                </a>
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-right"></i>
+                </div>
+                <p class="testimonial-text">تجربة رائعة مع هذا المتجر، الاستجابة سريعة والاهتمام بالتفاصيل واضح</p>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">ك</div>
+                    <div class="author-info">
+                        <h4>كريم محمود</h4>
+                        <p>عميل</p>
+                    </div>
+                </div>
             </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-6">
-                @forelse($categories as $category)
-                    <div class="category-item bg-white p-6 rounded-xl text-center shadow-sm hover:shadow-md">
-                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                            @if ($category->icon)
-                                <i class="{{ $category->icon }} text-2xl text-primary"></i>
-                            @else
-                                <i class="fas fa-apple-alt text-2xl text-primary"></i>
-                            @endif
-                        </div>
-                        <h3 class="font-semibold text-gray-800 text-sm">{{ $category->name_ar }}</h3>
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-right"></i>
+                </div>
+                <p class="testimonial-text">جودة ممتازة في التوصيل والتغليف، أنصح الجميع بالتعامل معهم</p>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">إ</div>
+                    <div class="author-info">
+                        <h4>إسلام طلة</h4>
+                        <p>عميل</p>
                     </div>
-                @empty
-                    <div class="col-span-full text-center py-12">
-                        <p class="text-gray-500">لا توجد فئات متاحة حالياً</p>
-                    </div>
-                @endforelse
+                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Featured Products -->
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="flex items-center justify-between mb-12">
-                <h2 class="text-3xl font-bold text-gray-800">المنتجات المميزة</h2>
-                <a href="{{ route('products.index') }}"
-                    class="text-primary hover:text-green-600 font-medium flex items-center">
-                    عرض جميع المنتجات
-                    <i class="fas fa-arrow-left mr-2"></i>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                @forelse($featuredProducts as $product)
-                    <div class="product-card bg-white rounded-xl shadow-sm overflow-hidden">
-                        <div class="relative">
-                            <img src="{{ $product->image_url }}" alt="{{ $product->name_ar }}"
-                                class="w-full h-48 object-cover">
-                            @if ($product->is_on_sale)
-                                <div
-                                    class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                                    -{{ $product->discount_percentage }}%
-                                </div>
-                            @endif
-                        </div>
-                        <div class="p-4">
-                            <h3 class="font-semibold text-gray-800 mb-2">{{ $product->name_ar }}</h3>
-                            <div class="flex items-center mb-2">
-                                <div class="flex text-yellow-400 text-sm">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="text-sm text-gray-500 mr-2">({{ $product->review_count }})</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center space-x-2 space-x-reverse">
-                                    @if ($product->is_on_sale)
-                                        <span
-                                            class="text-lg font-bold text-primary">{{ number_format($product->sale_price, 2) }}
-                                            جنيه</span>
-                                        <span
-                                            class="text-sm text-gray-500 line-through">{{ number_format($product->price, 2) }}</span>
-                                    @else
-                                        <span
-                                            class="text-lg font-bold text-primary">{{ number_format($product->price, 2) }}
-                                            جنيه</span>
-                                    @endif
-                                </div>
-                                <button
-                                    class="bg-primary hover:bg-green-600 text-white px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-                                    إضافة
-                                </button>
-                            </div>
-                        </div>
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-right"></i>
+                </div>
+                <p class="testimonial-text">خدمة عملاء ممتازة ومنتجات طازجة، سأستمر في التعامل معهم</p>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">أ</div>
+                    <div class="author-info">
+                        <h4>أحمد علي</h4>
+                        <p>عميل</p>
                     </div>
-                @empty
-                    <div class="col-span-full text-center py-12">
-                        <p class="text-gray-500">لا توجد منتجات متاحة حالياً</p>
-                    </div>
-                @endforelse
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Featured Boxes -->
-    @if ($featuredBoxes->count() > 0)
-        <section class="py-16 bg-gray-50">
-            <div class="container mx-auto px-4">
-                <div class="flex items-center justify-between mb-12">
-                    <h2 class="text-3xl font-bold text-gray-800">بوكسات مميزة</h2>
-                    <a href="{{ route('boxes.index') }}"
-                        class="text-primary hover:text-green-600 font-medium flex items-center">
-                        عرض جميع البوكسات
-                        <i class="fas fa-arrow-left mr-2"></i>
+    <!-- App Section -->
+    <section class="app-section">
+        <div class="app-content">
+            <div class="app-text">
+                <h2>تسوق أسرع مع تطبيق جوايل فرش</h2>
+                <div class="coming-soon">قريباً</div>
+                <p>تطبيق موبايل متكامل لسهولة التسوق والطلب في أي وقت ومن أي مكان</p>
+                <div class="download-buttons">
+                    <a href="#" class="download-btn">
+                        <i class="fab fa-apple"></i>
+                        Download on the App Store
+                    </a>
+                    <a href="#" class="download-btn">
+                        <i class="fab fa-google-play"></i>
+                        GET IT ON Google Play
                     </a>
                 </div>
-
-                <div class="grid md:grid-cols-3 gap-8">
-                    @foreach ($featuredBoxes as $box)
-                        <div class="product-card bg-white rounded-xl shadow-sm overflow-hidden">
-                            <div class="relative">
-                                <img src="{{ $box->image_url }}" alt="{{ $box->name_ar }}"
-                                    class="w-full h-48 object-cover">
-                                @if ($box->is_on_sale)
-                                    <div
-                                        class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                                        -{{ $box->discount_percentage }}%
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold text-gray-800 mb-2">{{ $box->name_ar }}</h3>
-                                <p class="text-gray-600 mb-4">{{ Str::limit($box->description_ar, 100) }}</p>
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center space-x-2 space-x-reverse">
-                                        @if ($box->is_on_sale)
-                                            <span
-                                                class="text-2xl font-bold text-primary">{{ number_format($box->sale_price, 2) }}
-                                                جنيه</span>
-                                            <span
-                                                class="text-sm text-gray-500 line-through">{{ number_format($box->price, 2) }}</span>
-                                        @else
-                                            <span
-                                                class="text-2xl font-bold text-primary">{{ number_format($box->price, 2) }}
-                                                جنيه</span>
-                                        @endif
-                                    </div>
-                                    <button
-                                        class="bg-primary hover:bg-green-600 text-white px-4 py-2 rounded-lg font-medium transition-colors">
-                                        إضافة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
             </div>
-        </section>
-    @endif
-
-    <!-- Special Offer -->
-    <section class="py-16 bg-gradient-to-r from-green-400 to-green-600">
-        <div class="container mx-auto px-4">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="text-white">
-                    <h2 class="text-4xl font-bold mb-6">عرض التوفير</h2>
-                    <p class="text-xl mb-8 opacity-90">
-                        عرض خاص على الخوخ والتفاح الطازج! جودة ممتازة بطعم لذيذ وسعر يوفر لك أكثر...
-                    </p>
-                    <div class="flex items-center space-x-4 space-x-reverse mb-8">
-                        <div class="bg-white bg-opacity-20 rounded-full w-16 h-16 flex items-center justify-center">
-                            <span class="text-2xl font-bold">20</span>
-                        </div>
-                        <div class="bg-white bg-opacity-20 rounded-full w-16 h-16 flex items-center justify-center">
-                            <span class="text-2xl font-bold">55</span>
-                        </div>
-                        <div class="bg-white bg-opacity-20 rounded-full w-16 h-16 flex items-center justify-center">
-                            <span class="text-2xl font-bold">60</span>
-                        </div>
+            <div class="phone-mockups">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <h4>Find Products</h4>
+                        <ul>
+                            <li>Fresh Fruits and Vegetables</li>
+                            <li>Cooking Oil</li>
+                            <li>Meat & Fish</li>
+                            <li>Bakery & Sweets</li>
+                        </ul>
                     </div>
-                    <button
-                        class="bg-white hover:bg-gray-100 text-primary px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
-                        تسوق الآن
-                    </button>
                 </div>
-                <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="عرض خاص" class="rounded-2xl shadow-2xl">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <h4>Natural Red Apple</h4>
+                        <p>$2.99</p>
+                        <button>Add to Cart</button>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section class="instagram-section">
+        <div class="section-header">
+            <h2 class="section-title">ابعونا على الانستغرام</h2>
+        </div>
+        <div class="instagram-grid">
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                    alt="Instagram">
+                <div class="instagram-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                    alt="Instagram">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                    alt="Instagram">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                    alt="Instagram">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                    alt="Instagram">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+                    alt="Instagram">
+            </div>
+        </div>
+        <div class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="عنوان بريدك الإلكتروني">
+            <button class="newsletter-btn">سجل دخولك الآن</button>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-12">
-        <div class="container mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-                <!-- About -->
-                <div>
-                    <h3 class="text-xl font-bold mb-4">حول المتجر</h3>
-                    <p class="text-gray-300 mb-4">
-                        نحن متجر متخصص في توفير أفضل أنواع الفواكه والخضروات الطازجة مع ضمان الجودة والطعم الأصلي.
-                    </p>
-                    <div class="flex items-center space-x-2 space-x-reverse text-sm text-gray-300">
-                        <i class="fas fa-phone"></i>
-                        <span>010054354</span>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>منتجاتنا</h3>
+                <div class="products-grid-footer">
+                    <div class="product-thumb">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Product">
                     </div>
-                </div>
-
-                <!-- Quick Links -->
-                <div>
-                    <h3 class="text-xl font-bold mb-4">روابط سريعة</h3>
-                    <ul class="space-y-2">
-                        <li><a href="{{ route('home') }}" class="text-gray-300 hover:text-white">الرئيسية</a></li>
-                        <li><a href="{{ route('products.index') }}"
-                                class="text-gray-300 hover:text-white">المنتجات</a></li>
-                        <li><a href="{{ route('boxes.index') }}" class="text-gray-300 hover:text-white">البوكسات</a>
-                        </li>
-                        <li><a href="{{ route('about') }}" class="text-gray-300 hover:text-white">نبذة عنا</a></li>
-                        <li><a href="{{ route('contact') }}" class="text-gray-300 hover:text-white">تواصل معنا</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Categories -->
-                <div>
-                    <h3 class="text-xl font-bold mb-4">الفئات</h3>
-                    <ul class="space-y-2">
-                        @foreach ($categories->take(5) as $category)
-                            <li><a href="{{ route('products.category', $category) }}"
-                                    class="text-gray-300 hover:text-white">{{ $category->name_ar }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-
-                <!-- Social Media -->
-                <div>
-                    <h3 class="text-xl font-bold mb-4">تابعنا</h3>
-                    <div class="flex space-x-4 space-x-reverse">
-                        <a href="#"
-                            class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
-                            <i class="fab fa-youtube"></i>
-                        </a>
+                    <div class="product-thumb">
+                        <img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Product">
+                    </div>
+                    <div class="product-thumb">
+                        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Product">
+                    </div>
+                    <div class="product-thumb">
+                        <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                            alt="Product">
                     </div>
                 </div>
             </div>
-
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-                <p>&copy; 2025 جوايل فرش - جميع الحقوق محفوظة</p>
+            <div class="footer-column">
+                <h3>حسابي</h3>
+                <ul>
+                    <li><a href="#">حسابي</a></li>
+                    <li><a href="#">سجل الطلبات</a></li>
+                    <li><a href="#">سلة التسوق</a></li>
+                    <li><a href="#">قائمة الرغبات</a></li>
+                    <li><a href="#">الإمدادات</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>جوايل فرش</h3>
+                <ul>
+                    <li><a href="#">حول</a></li>
+                    <li><a href="#">المتجر</a></li>
+                    <li><a href="#">تفاصيل المنتج</a></li>
+                    <li><a href="#">تتبع الطلب</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>مساعدة</h3>
+                <ul>
+                    <li><a href="#">اتصل بنا</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>حول المتجر</h3>
+                <p>نحن ملتزمون بتقديم أفضل المنتجات الطازجة والعضوية لعملائنا مع ضمان الجودة والخدمة المتميزة.</p>
+                <div class="contact-info">
+                    <p>(219) 555-0114</p>
+                    <p>info@gwaylefresh.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-links-footer">
+                <a href="#" class="social-link">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-pinterest"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <div>
+                <p>© 2025 جوايل فرش - جميع الحقوق محفوظة.</p>
+            </div>
+            <div class="payment-methods">
+                <span class="payment-icon">Apple Pay</span>
+                <span class="payment-icon">Visa</span>
+                <span class="payment-icon">Discover</span>
+                <span class="payment-icon">Mastercard</span>
+                <span class="payment-icon">Secure Payment</span>
             </div>
         </div>
     </footer>
@@ -480,22 +602,32 @@
     <script>
         // Simple cart functionality
         document.addEventListener('DOMContentLoaded', function() {
-            // Add to cart buttons
-            const addToCartButtons = document.querySelectorAll('button[class*="bg-primary"]');
+            const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+            const cartBadge = document.querySelector('.cart-badge');
+            let cartCount = 3;
 
-            addToCartButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    // Simple cart animation
-                    this.innerHTML = '<i class="fas fa-check"></i>';
-                    this.classList.remove('bg-primary');
-                    this.classList.add('bg-green-600');
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    cartCount++;
+                    cartBadge.textContent = cartCount;
 
+                    // Add animation
+                    btn.style.background = '#16a34a';
                     setTimeout(() => {
-                        this.innerHTML = 'إضافة';
-                        this.classList.remove('bg-green-600');
-                        this.classList.add('bg-primary');
-                    }, 2000);
+                        btn.style.background = '#22c55e';
+                    }, 200);
                 });
+            });
+
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const searchTerm = this.value;
+                    if (searchTerm.trim()) {
+                        alert('البحث عن: ' + searchTerm);
+                    }
+                }
             });
         });
     </script>
