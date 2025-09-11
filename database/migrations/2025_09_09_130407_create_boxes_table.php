@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('description_ar')->nullable();
             $table->text('description_en')->nullable();
-            $table->enum('size', ['small', 'medium', 'large', 'xlarge'])->default('medium');
+            $table->enum('size', ['small', 'medium', 'large', 'extra_large'])->default('medium');
             $table->decimal('price', 10, 2);
             $table->decimal('sale_price', 10, 2)->nullable();
             $table->string('image')->nullable();

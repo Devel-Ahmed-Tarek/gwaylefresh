@@ -29,7 +29,7 @@ class DeliveryZoneController extends Controller
             $query->where('is_active', $request->is_active);
         }
 
-        $deliveryZones = $query->orderBy('sort_order', 'asc')->paginate(15);
+        $deliveryZones = $query->orderBy('created_at', 'desc')->paginate(15);
 
         return view('admin.delivery-zones.index', compact('deliveryZones'));
     }
@@ -48,18 +48,23 @@ class DeliveryZoneController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name_ar'          => 'required|string|max:255',
-            'name_en'          => 'required|string|max:255',
-            'description_ar'   => 'nullable|string',
-            'description_en'   => 'nullable|string',
-            'delivery_fee'     => 'required|numeric|min:0',
-            'min_order_amount' => 'required|numeric|min:0',
-            'delivery_time'    => 'required|string|max:255',
-            'is_active'        => 'boolean',
-            'sort_order'       => 'integer|min:0',
+            'name_ar'               => 'required|string|max:255',
+            'name_en'               => 'required|string|max:255',
+            'description_ar'        => 'nullable|string',
+            'description_en'        => 'nullable|string',
+            'delivery_fee'          => 'required|numeric|min:0',
+            'min_order_amount'      => 'nullable|numeric|min:0',
+            'delivery_time_minutes' => 'nullable|integer|min:1',
+            'delivery_type'         => 'required|in:instant,scheduled',
+            'is_active'             => 'boolean',
         ]);
 
-        DeliveryZone::create($request->all());
+        $data                  = $request->all();
+        $data['areas']         = $data['areas'] ?? [];
+        $data['delivery_days'] = $data['delivery_days'] ?? [];
+        $data['delivery_type'] = $data['delivery_type'] ?? 'instant';
+
+        DeliveryZone::create($data);
 
         return redirect()->route('admin.delivery-zones.index')
             ->with('success', 'تم إنشاء منطقة التوصيل بنجاح');
@@ -87,18 +92,23 @@ class DeliveryZoneController extends Controller
     public function update(Request $request, DeliveryZone $deliveryZone)
     {
         $request->validate([
-            'name_ar'          => 'required|string|max:255',
-            'name_en'          => 'required|string|max:255',
-            'description_ar'   => 'nullable|string',
-            'description_en'   => 'nullable|string',
-            'delivery_fee'     => 'required|numeric|min:0',
-            'min_order_amount' => 'required|numeric|min:0',
-            'delivery_time'    => 'required|string|max:255',
-            'is_active'        => 'boolean',
-            'sort_order'       => 'integer|min:0',
+            'name_ar'               => 'required|string|max:255',
+            'name_en'               => 'required|string|max:255',
+            'description_ar'        => 'nullable|string',
+            'description_en'        => 'nullable|string',
+            'delivery_fee'          => 'required|numeric|min:0',
+            'min_order_amount'      => 'nullable|numeric|min:0',
+            'delivery_time_minutes' => 'nullable|integer|min:1',
+            'delivery_type'         => 'required|in:instant,scheduled',
+            'is_active'             => 'boolean',
         ]);
 
-        $deliveryZone->update($request->all());
+        $data                  = $request->all();
+        $data['areas']         = $data['areas'] ?? [];
+        $data['delivery_days'] = $data['delivery_days'] ?? [];
+        $data['delivery_type'] = $data['delivery_type'] ?? 'instant';
+
+        $deliveryZone->update($data);
 
         return redirect()->route('admin.delivery-zones.index')
             ->with('success', 'تم تحديث منطقة التوصيل بنجاح');

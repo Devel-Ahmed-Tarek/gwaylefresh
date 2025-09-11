@@ -2,37 +2,48 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Str;
 
 class Box extends Model
 {
     protected $fillable = [
         'name_ar',
         'name_en',
-        'slug',
         'description_ar',
         'description_en',
-        'size',
-        'price',
-        'sale_price',
-        'image',
-        'gallery',
+        'sort_order',
         'is_active',
         'is_featured',
-        'sort_order',
+        'image',
+        'gallery',
+        'slug',
         'default_items',
     ];
 
     protected $casts = [
-        'price'         => 'decimal:2',
-        'sale_price'    => 'decimal:2',
-        'gallery'       => 'array',
+        'sort_order'    => 'integer',
         'is_active'     => 'boolean',
         'is_featured'   => 'boolean',
-        'sort_order'    => 'integer',
+        'gallery'       => 'array',
         'default_items' => 'array',
     ];
+
+    /**
+     * Get the category that owns the box.
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Get the box sizes for the box.
+     */
+    public function boxSizes(): HasMany
+    {
+        return $this->hasMany(BoxSize::class);
+    }
 
     /**
      * Get the box items for the box.
@@ -43,31 +54,11 @@ class Box extends Model
     }
 
     /**
-     * Get the subscriptions for the box.
+     * Get the available box sizes for the box.
      */
-    public function subscriptions(): HasMany
+    public function availableSizes(): HasMany
     {
-        return $this->hasMany(Subscription::class);
-    }
-
-    /**
-     * Boot the model.
-     */
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::creating(function ($box) {
-            if (empty($box->slug)) {
-                $box->slug = Str::slug($box->name_ar);
-            }
-        });
-
-        static::updating(function ($box) {
-            if ($box->isDirty('name_ar') && empty($box->slug)) {
-                $box->slug = Str::slug($box->name_ar);
-            }
-        });
+        return $this->hasMany(BoxSize::class)->where('is_active', true);
     }
 
     /**
@@ -87,78 +78,41 @@ class Box extends Model
     }
 
     /**
-     * Scope a query to filter by size.
+     * Get the current price for the box (lowest price among sizes).
      */
-    public function scopeBySize($query, $size)
+    public function getCurrentPriceAttribute(): float
     {
-        return $query->where('size', $size);
+        return $this->boxSizes()->min('price') ?? 0;
     }
 
     /**
-     * Get the current price (sale price if available, otherwise regular price).
+     * Get the current sale price for the box (lowest sale price among sizes).
      */
-    public function getCurrentPriceAttribute()
+    public function getCurrentSalePriceAttribute(): ?float
     {
-        return $this->sale_price ?? $this->price;
+        return $this->boxSizes()->min('sale_price');
     }
 
     /**
-     * Get the discount percentage.
+     * Check if the box is on sale.
      */
-    public function getDiscountPercentageAttribute()
+    public function getIsOnSaleAttribute(): bool
     {
-        if (! $this->sale_price || $this->sale_price >= $this->price) {
-            return 0;
+        return $this->boxSizes()->whereNotNull('sale_price')->exists();
+    }
+
+    /**
+     * Get the discount percentage for the box.
+     */
+    public function getDiscountPercentageAttribute(): float
+    {
+        $currentPrice = $this->current_price;
+        $salePrice    = $this->current_sale_price;
+
+        if ($currentPrice > 0 && $salePrice && $salePrice < $currentPrice) {
+            return round((($currentPrice - $salePrice) / $currentPrice) * 100, 2);
         }
 
-        return round((($this->price - $this->sale_price) / $this->price) * 100);
-    }
-
-    /**
-     * Check if box is on sale.
-     */
-    public function getIsOnSaleAttribute()
-    {
-        return $this->sale_price && $this->sale_price < $this->price;
-    }
-
-    /**
-     * Get the main image URL.
-     */
-    public function getImageUrlAttribute()
-    {
-        if ($this->image) {
-            return asset('storage/' . $this->image);
-        }
-        return asset('images/no-image.png');
-    }
-
-    /**
-     * Get gallery images URLs.
-     */
-    public function getGalleryUrlsAttribute()
-    {
-        if (! $this->gallery) {
-            return [];
-        }
-
-        return collect($this->gallery)->map(function ($image) {
-            return asset('storage/' . $image);
-        })->toArray();
-    }
-
-    /**
-     * Get size name in Arabic.
-     */
-    public function getSizeNameArAttribute()
-    {
-        $sizes = [
-            'small'  => 'صغير',
-            'medium' => 'متوسط',
-            'large'  => 'كبير',
-            'xlarge' => 'كبير جداً',
-        ];
-
-        return $sizes[$this->size] ?? $this->size;
+        return 0;
     }
 }

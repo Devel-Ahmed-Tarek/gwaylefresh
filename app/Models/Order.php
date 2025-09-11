@@ -135,6 +135,8 @@ class Order extends Model
             'individual'   => 'منتجات فردية',
             'box'          => 'بوكس',
             'subscription' => 'اشتراك',
+            'delivery'     => 'توصيل',
+            'pickup'       => 'استلام',
         ];
 
         return $types[$this->order_type] ?? $this->order_type;

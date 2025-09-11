@@ -1,143 +1,197 @@
-@extends('admin.layouts.app')
+@extends('admin.layouts.main')
 
-@section('title', 'إدارة الفئات - جوايل فرش')
-@section('page-title', 'إدارة الفئات')
+@section('title', 'إدارة التصنيفات')
 
 @section('content')
-<div class="space-y-6">
-    <!-- Header Actions -->
-    <div class="flex justify-between items-center">
-        <div class="flex space-x-4 space-x-reverse">
-            <a href="{{ route('admin.categories.create') }}" 
-               class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center">
-                <i class="fas fa-plus ml-2"></i>
-                إضافة فئة جديدة
-            </a>
+    <section class="pc-container">
+        <div class="pc-content">
+            <!-- Breadcrumb + Header -->
+            <div class="page-header">
+                <div class="page-block">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="page-header-title">
+                                <h5 class="m-b-10">إدارة التصنيفات</h5>
+                                <p class="text-muted mb-0">قائمة جميع التصنيفات</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
+                                <i class="ti ti-plus"></i> إضافة تصنيف جديد
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">قائمة التصنيفات</h5>
+                        </div>
+                        <div class="card-body">
+
+                            {{-- Alerts --}}
+                            @if (session('success'))
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    {{ session('success') }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            @endif
+
+                            @if (session('error'))
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    {{ session('error') }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            @endif
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>الصورة</th>
+                                            <th>الاسم (عربي)</th>
+                                            <th>الاسم (English)</th>
+                                            <th>الحالة</th>
+                                            <th>الترتيب</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($categories as $category)
+                                            <tr>
+                                                <td>{{ $category->id }}</td>
+                                                <td>
+                                                    @if ($category->image)
+                                                        <img src="{{ asset($category->image) }}" alt=""
+                                                            class="rounded"
+                                                            style="width:60px;height:40px;object-fit:cover;">
+                                                    @else
+                                                        <div class="bg-secondary rounded d-inline-block"
+                                                            style="width:60px;height:40px;"></div>
+                                                    @endif
+                                                </td>
+                                                <td>{{ $category->name_ar }}</td>
+                                                <td>{{ $category->name_en }}</td>
+                                                <td>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input toggle-status" type="checkbox"
+                                                            data-id="{{ $category->id }}"
+                                                            {{ $category->is_active ? 'checked' : '' }}>
+                                                        <label class="form-check-label">
+                                                            {{ $category->is_active ? 'نشط' : 'غير نشط' }}
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>{{ $category->sort_order }}</td>
+                                                <td>
+                                                    <a href="{{ route('admin.categories.edit', $category) }}"
+                                                        class="btn btn-sm btn-warning">
+                                                        <i class="ti ti-edit"></i>
+                                                    </a>
+
+                                                    <button type="button" class="btn btn-sm btn-danger btn-delete"
+                                                        data-id="{{ $category->id }}"
+                                                        data-title="{{ $category->name_ar }}">
+                                                        <i class="ti ti-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted">لا توجد تصنيفات حالياً
+                                                </td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            @if ($categories->hasPages())
+                                <div class="d-flex justify-content-center mt-3">
+                                    {{ $categories->links() }}
+                                </div>
+                            @endif
+
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <!-- Search and Filters -->
-        <div class="flex space-x-4 space-x-reverse">
-            <form method="GET" class="flex space-x-2 space-x-reverse">
-                <select name="is_active" class="border border-gray-300 rounded-lg px-3 py-2">
-                    <option value="">جميع الحالات</option>
-                    <option value="1" {{ request('is_active') == '1' ? 'selected' : '' }}>نشط</option>
-                    <option value="0" {{ request('is_active') == '0' ? 'selected' : '' }}>غير نشط</option>
-                </select>
-                
-                <input type="text" name="search" placeholder="البحث..." 
-                       value="{{ request('search') }}"
-                       class="border border-gray-300 rounded-lg px-3 py-2">
-                
-                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
-                    <i class="fas fa-search"></i>
-                </button>
-                
-                <a href="{{ route('admin.categories.index') }}" 
-                   class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg">
-                    <i class="fas fa-times"></i>
-                </a>
+    </section>
+
+    <!-- Delete Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form id="deleteForm" method="POST">
+                @csrf
+                @method('DELETE')
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">تأكيد الحذف</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        هل أنت متأكد من حذف التصنيف: <strong id="deleteItemTitle"></strong> ؟
+                        <p class="text-danger mt-2">لا يمكن التراجع عن هذه العملية.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                        <button type="submit" class="btn btn-danger">حذف</button>
+                    </div>
+                </div>
             </form>
         </div>
     </div>
-    
-    <!-- Categories Table -->
-    <div class="bg-white rounded-lg shadow overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الصورة</th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">اسم الفئة</th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوصف</th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المنتجات</th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">ترتيب العرض</th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
-                    @forelse($categories as $category)
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 whitespace-nowrap">
-                            @if($category->image)
-                                <img class="h-12 w-12 rounded-lg object-cover" 
-                                     src="{{ asset($category->image) }}" 
-                                     alt="{{ $category->name_ar }}">
-                            @else
-                                <div class="h-12 w-12 rounded-lg bg-gray-200 flex items-center justify-center">
-                                    <i class="fas fa-image text-gray-400"></i>
-                                </div>
-                            @endif
-                        </td>
-                        
-                        <td class="px-6 py-4 whitespace-nowrap">
-                            <div>
-                                <div class="text-sm font-medium text-gray-900">{{ $category->name_ar }}</div>
-                                <div class="text-sm text-gray-500">{{ $category->name_en }}</div>
-                            </div>
-                        </td>
-                        
-                        <td class="px-6 py-4">
-                            <div class="text-sm text-gray-900 max-w-xs truncate">
-                                {{ $category->description_ar }}
-                            </div>
-                        </td>
-                        
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                            {{ $category->products_count ?? 0 }} منتج
-                        </td>
-                        
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                            {{ $category->sort_order }}
-                        </td>
-                        
-                        <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full
-                                {{ $category->is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
-                                {{ $category->is_active ? 'نشط' : 'غير نشط' }}
-                            </span>
-                        </td>
-                        
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                            <div class="flex space-x-2 space-x-reverse">
-                                <a href="{{ route('admin.categories.show', $category) }}" 
-                                   class="text-blue-600 hover:text-blue-900">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                                
-                                <a href="{{ route('admin.categories.edit', $category) }}" 
-                                   class="text-indigo-600 hover:text-indigo-900">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-                                
-                                <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" 
-                                      class="inline" onsubmit="return confirm('هل أنت متأكد من حذف هذه الفئة؟')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-900">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">
-                            لا توجد فئات
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-        
-        <!-- Pagination -->
-        @if($categories->hasPages())
-        <div class="bg-white px-4 py-3 border-t border-gray-200 sm:px-6">
-            {{ $categories->links() }}
-        </div>
-        @endif
-    </div>
-</div>
+@endsection
+
+@section('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // delete button -> open modal and set form action
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    const title = this.dataset.title;
+                    document.getElementById('deleteItemTitle').textContent = title;
+                    const form = document.getElementById('deleteForm');
+                    form.action = `{{ url('admin/categories') }}/${id}`;
+                    new bootstrap.Modal(document.getElementById('deleteModal')).show();
+                });
+            });
+
+            // Optional: toggle status via AJAX if route exists (admin.categories.toggle-status)
+            document.querySelectorAll('.toggle-status').forEach(function(toggle) {
+                toggle.addEventListener('change', function() {
+                    const id = this.dataset.id;
+                    const isActive = this.checked ? 1 : 0;
+
+                    fetch(`{{ url('admin/categories/toggle-status') }}/${id}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({
+                                is_active: isActive
+                            })
+                        }).then(res => res.json())
+                        .then(data => {
+                            if (!data.success) {
+                                alert(data.message || 'حدث خطأ');
+                                this.checked = !this.checked; // revert
+                            }
+                        }).catch(err => {
+                            console.error(err);
+                            alert('فشل تحديث الحالة');
+                            this.checked = !this.checked;
+                        });
+                });
+            });
+        });
+    </script>
 @endsection

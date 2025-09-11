@@ -14,9 +14,13 @@ class DatabaseSeeder extends Seeder
     {
         // Run seeders in order
         $this->call([
+            AdminSeeder::class,
+            UserSeeder::class,
+            TestDataSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,
             BoxSeeder::class,
+            BoxSizeSeeder::class,
             DeliveryZoneSeeder::class,
         ]);
 

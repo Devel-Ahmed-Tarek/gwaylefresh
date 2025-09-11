@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('order_number')->unique();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->enum('order_type', ['individual', 'box', 'subscription'])->default('individual');
+            $table->enum('order_type', ['individual', 'box', 'subscription', 'delivery', 'pickup'])->default('individual');
             $table->enum('delivery_type', ['instant', 'scheduled'])->default('instant');
             $table->foreignId('delivery_zone_id')->nullable()->constrained()->onDelete('set null');
             $table->date('delivery_date')->nullable();

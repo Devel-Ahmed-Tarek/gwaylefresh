@@ -15,6 +15,10 @@ interface ProductRepositoryInterface
     public function getOnSale(int $limit = 10): Collection;
     public function getByCategory(int $categoryId, array $filters = []): LengthAwarePaginator;
     public function getRelated(int $productId, int $limit = 4): Collection;
+    public function create(array $data): Product;
+    public function update(Product $product, array $data): bool;
+    public function delete(Product $product): bool;
+
 }
 
 class ProductRepository implements ProductRepositoryInterface
@@ -166,4 +170,20 @@ class ProductRepository implements ProductRepositoryInterface
                 $query->orderBy('sort_order', 'asc');
         }
     }
+
+    public function create(array $data): Product
+    {
+        return $this->model->create($data);
+    }
+
+    public function update(Product $product, array $data): bool
+    {
+        return $product->update($data);
+    }
+
+    public function delete(Product $product): bool
+    {
+        return $product->delete();
+    }
+
 }

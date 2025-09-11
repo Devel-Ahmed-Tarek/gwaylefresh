@@ -6,10 +6,46 @@ use App\Models\Box;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+    /**
+     * Show login form
+     */
+    public function showLogin()
+    {
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return view('admin.auth.login');
+    }
+
+    /**
+     * Handle login
+     */
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required',
+        ]);
+
+        $credentials = $request->only('email', 'password');
+
+        if (Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
+        return back()->withErrors([
+            'email' => 'بيانات الدخول غير صحيحة.',
+        ])->onlyInput('email');
+    }
+
     /**
      * Show admin dashboard
      */
@@ -88,5 +124,43 @@ class DashboardController extends Controller
             'success' => true,
             'data'    => $stats,
         ]);
+    }
+
+    /**
+     * Show admin profile
+     */
+    public function profile()
+    {
+        $user = auth('admin')->user();
+        return view('admin.profile', compact('user'));
+    }
+
+    /**
+     * Update admin profile
+     */
+    public function updateProfile(Request $request)
+    {
+        $request->validate([
+            'name'  => 'required|string|max:255',
+            'email' => 'required|email|unique:admins,email,' . auth('admin')->id(),
+            'phone' => 'nullable|string|max:20',
+        ]);
+
+        $user = auth('admin')->user();
+        $user->update($request->only(['name', 'email', 'phone']));
+
+        return redirect()->route('admin.profile')->with('success', 'تم تحديث الملف الشخصي بنجاح');
+    }
+
+    /**
+     * Logout admin
+     */
+    public function logout(Request $request)
+    {
+        auth('admin')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('admin.login')->with('success', 'تم تسجيل الخروج بنجاح');
     }
 }

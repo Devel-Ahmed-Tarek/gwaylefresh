@@ -2,127 +2,210 @@
 <html lang="ar" dir="rtl">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'لوحة التحكم - جوايل فرش')</title>
+    <title>@yield('title', 'لوحة التحكم') - GwayleFresh</title>
 
-    <!-- Tailwind CSS -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+    <!-- Bootstrap RTL CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
     <style>
         body {
-            font-family: 'Cairo', sans-serif;
-            direction: rtl;
-            text-align: right;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            background-color: #343a40;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .sidebar .nav-link {
+            color: #adb5bd;
+            padding: 12px 20px;
+            border-bottom: 1px solid #495057;
+        }
+
+        .sidebar .nav-link:hover {
+            color: #fff;
+            background-color: #495057;
+        }
+
+        .sidebar .nav-link.active {
+            color: #fff;
+            background-color: #007bff;
+        }
+
+        .main-content {
+            padding: 20px;
+        }
+
+        .card {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            border: 1px solid rgba(0, 0, 0, 0.125);
+        }
+
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            border-top: none;
+        }
+
+        .badge {
+            font-size: 0.75em;
+        }
+
+        .btn-group .btn {
+            margin-left: 2px;
+        }
+
+        .btn-group .btn:first-child {
+            margin-left: 0;
         }
     </style>
+    @stack('styles')
 </head>
 
-<body class="bg-gray-100">
-    <div class="flex h-screen">
-        <!-- Sidebar -->
-        <div class="bg-green-800 text-white w-64 flex-shrink-0">
-            <div class="p-6">
-                <h1 class="text-2xl font-bold">جوايل فرش</h1>
-                <p class="text-green-200 text-sm">لوحة التحكم</p>
-            </div>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <h4 class="text-white">GwayleFresh</h4>
+                        <small class="text-muted">لوحة التحكم</small>
+                    </div>
 
-            <nav class="mt-6">
-                <a href="{{ route('admin.dashboard') }}"
-                    class="flex items-center px-6 py-3 text-white hover:bg-green-700 {{ request()->routeIs('admin.dashboard') ? 'bg-green-700' : '' }}">
-                    <i class="fas fa-tachometer-alt ml-3"></i>
-                    الرئيسية
-                </a>
-
-                <a href="{{ route('admin.products.index') }}"
-                    class="flex items-center px-6 py-3 text-white hover:bg-green-700 {{ request()->routeIs('admin.products.*') ? 'bg-green-700' : '' }}">
-                    <i class="fas fa-box ml-3"></i>
-                    المنتجات
-                </a>
-
-                <a href="{{ route('admin.categories.index') }}"
-                    class="flex items-center px-6 py-3 text-white hover:bg-green-700 {{ request()->routeIs('admin.categories.*') ? 'bg-green-700' : '' }}">
-                    <i class="fas fa-tags ml-3"></i>
-                    الفئات
-                </a>
-
-                <a href="{{ route('admin.orders.index') }}"
-                    class="flex items-center px-6 py-3 text-white hover:bg-green-700 {{ request()->routeIs('admin.orders.*') ? 'bg-green-700' : '' }}">
-                    <i class="fas fa-shopping-cart ml-3"></i>
-                    الطلبات
-                </a>
-
-                <a href="{{ route('admin.boxes.index') }}"
-                    class="flex items-center px-6 py-3 text-white hover:bg-green-700 {{ request()->routeIs('admin.boxes.*') ? 'bg-green-700' : '' }}">
-                    <i class="fas fa-gift ml-3"></i>
-                    البوكسات
-                </a>
-
-                <a href="{{ route('admin.customers.index') }}"
-                    class="flex items-center px-6 py-3 text-white hover:bg-green-700 {{ request()->routeIs('admin.customers.*') ? 'bg-green-700' : '' }}">
-                    <i class="fas fa-users ml-3"></i>
-                    العملاء
-                </a>
-
-                <a href="{{ route('admin.delivery-zones.index') }}"
-                    class="flex items-center px-6 py-3 text-white hover:bg-green-700 {{ request()->routeIs('admin.delivery-zones.*') ? 'bg-green-700' : '' }}">
-                    <i class="fas fa-map-marker-alt ml-3"></i>
-                    مناطق التوصيل
-                </a>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
+                                href="{{ route('admin.dashboard') }}">
+                                <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
+                                href="{{ route('admin.orders.index') }}">
+                                <i class="fas fa-shopping-cart"></i> الطلبات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}"
+                                href="{{ route('admin.products.index') }}">
+                                <i class="fas fa-box"></i> المنتجات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.boxes.*') ? 'active' : '' }}"
+                                href="{{ route('admin.boxes.index') }}">
+                                <i class="fas fa-gift"></i> البوكسات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}"
+                                href="{{ route('admin.categories.index') }}">
+                                <i class="fas fa-tags"></i> الفئات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}"
+                                href="{{ route('admin.customers.index') }}">
+                                <i class="fas fa-users"></i> العملاء
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.delivery-zones.*') ? 'active' : '' }}"
+                                href="{{ route('admin.delivery-zones.index') }}">
+                                <i class="fas fa-map-marker-alt"></i> مناطق التوصيل
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </nav>
-        </div>
 
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col overflow-hidden">
-            <!-- Header -->
-            <header class="bg-white shadow-sm border-b">
-                <div class="flex items-center justify-between px-6 py-4">
-                    <h2 class="text-xl font-semibold text-gray-800">@yield('page-title', 'لوحة التحكم')</h2>
-
-                    <div class="flex items-center space-x-4 space-x-reverse">
-                        <div class="relative">
-                            <button class="flex items-center text-gray-600 hover:text-gray-800">
-                                <i class="fas fa-bell text-lg"></i>
-                                <span
-                                    class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Top navigation -->
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">@yield('title', 'لوحة التحكم')</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-download"></i> تصدير
                             </button>
                         </div>
-
-                        <div class="flex items-center">
-                            <img src="https://via.placeholder.com/40" alt="Admin" class="h-8 w-8 rounded-full">
-                            <span class="mr-2 text-gray-700">المدير</span>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown">
+                                <i class="fas fa-user"></i> {{ auth('admin')->user()->name ?? 'المدير' }}
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ route('admin.profile') }}">الملف الشخصي</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <form method="POST" action="{{ route('admin.logout') }}" class="d-inline">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item">تسجيل الخروج</button>
+                                    </form>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
-            </header>
 
-            <!-- Page Content -->
-            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6">
+                <!-- Flash Messages -->
                 @if (session('success'))
-                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                        {{ session('success') }}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle"></i> {{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 @endif
 
                 @if (session('error'))
-                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-                        {{ session('error') }}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle"></i> {{ session('error') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 @endif
 
+                @if (session('warning'))
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-triangle"></i> {{ session('warning') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                @if (session('info'))
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        <i class="fas fa-info-circle"></i> {{ session('info') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                <!-- Page Content -->
                 @yield('content')
             </main>
         </div>
     </div>
 
-    @yield('scripts')
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    @stack('scripts')
 </body>
 
 </html>

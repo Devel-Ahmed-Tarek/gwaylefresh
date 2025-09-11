@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Services;
 
 use App\Helpers\HelperFunc;
@@ -71,25 +70,25 @@ class ResponseService
     {
         if (count($items) > 0) {
             $data = [
-                'rows' => $resource ?: $items->items(),
+                'rows'       => $resource ?: $items->items(),
                 'pagination' => [
-                    'current_page' => $items->currentPage(),
-                    'per_page' => $items->perPage(),
-                    'total' => $items->total(),
-                    'last_page' => $items->lastPage(),
+                    'current_page'   => $items->currentPage(),
+                    'per_page'       => $items->perPage(),
+                    'total'          => $items->total(),
+                    'last_page'      => $items->lastPage(),
                     'has_more_pages' => $items->hasMorePages(),
-                    'links' => [
+                    'links'          => [
                         'first' => $items->url(1),
-                        'last' => $items->url($items->lastPage()),
-                        'next' => $items->nextPageUrl(),
-                        'prev' => $items->previousPageUrl(),
+                        'last'  => $items->url($items->lastPage()),
+                        'next'  => $items->nextPageUrl(),
+                        'prev'  => $items->previousPageUrl(),
                     ],
                 ],
             ];
 
             return $this->success($message, $data);
         }
-        
+
         return $this->success('لايوجد بيانات', []);
     }
 
