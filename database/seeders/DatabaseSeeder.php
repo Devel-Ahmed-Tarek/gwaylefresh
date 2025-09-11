@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         // Run seeders in order
         $this->call([
+            AdminRolePermissionSeeder::class, // يجب أن يكون أولاً لإنشاء الأدوار والصلاحيات
             AdminSeeder::class,
             UserSeeder::class,
             TestDataSeeder::class,
