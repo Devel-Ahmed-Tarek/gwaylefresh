@@ -1,11 +1,10 @@
 <?php
-
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 use App\Models\Admin;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class AdminRolePermissionSeeder extends Seeder
 {
@@ -74,17 +73,20 @@ class AdminRolePermissionSeeder extends Seeder
 
         // إنشاء الصلاحيات
         foreach ($permissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission]);
+            Permission::firstOrCreate([
+                'name'       => $permission,
+                'guard_name' => 'admin',
+            ]);
         }
 
         // إنشاء الأدوار
         $roles = [
             'super_admin' => [
-                'name' => 'مدير عام',
+                'name'        => 'مدير عام',
                 'permissions' => $permissions, // جميع الصلاحيات
             ],
-            'manager' => [
-                'name' => 'مدير',
+            'manager'     => [
+                'name'        => 'مدير',
                 'permissions' => [
                     'orders.view', 'orders.create', 'orders.edit', 'orders.update_status', 'orders.update_type', 'orders.print', 'orders.statistics', 'orders.quick_create',
                     'products.view', 'products.create', 'products.edit',
@@ -94,8 +96,8 @@ class AdminRolePermissionSeeder extends Seeder
                     'reports.view', 'reports.export',
                 ],
             ],
-            'operator' => [
-                'name' => 'مشغل',
+            'operator'    => [
+                'name'        => 'مشغل',
                 'permissions' => [
                     'orders.view', 'orders.create', 'orders.edit', 'orders.update_status', 'orders.print', 'orders.quick_create',
                     'products.view',
@@ -104,8 +106,8 @@ class AdminRolePermissionSeeder extends Seeder
                     'delivery_zones.view',
                 ],
             ],
-            'viewer' => [
-                'name' => 'مشاهد',
+            'viewer'      => [
+                'name'        => 'مشاهد',
                 'permissions' => [
                     'orders.view', 'orders.print',
                     'products.view',
@@ -120,8 +122,8 @@ class AdminRolePermissionSeeder extends Seeder
         // إنشاء الأدوار وتعيين الصلاحيات
         foreach ($roles as $roleKey => $roleData) {
             $role = Role::firstOrCreate([
-                'name' => $roleKey,
-                'guard_name' => 'admin'
+                'name'       => $roleKey,
+                'guard_name' => 'admin',
             ]);
 
             // تعيين الصلاحيات للدور
@@ -132,10 +134,10 @@ class AdminRolePermissionSeeder extends Seeder
         $superAdmin = Admin::firstOrCreate(
             ['email' => 'admin@gwaylefresh.com'],
             [
-                'name' => 'مدير عام',
-                'password' => bcrypt('password123'),
-                'phone' => '01234567890',
-                'role' => 'super_admin',
+                'name'      => 'مدير عام',
+                'password'  => bcrypt('password123'),
+                'phone'     => '01234567890',
+                'role'      => 'super_admin',
                 'is_active' => true,
             ]
         );
@@ -147,10 +149,10 @@ class AdminRolePermissionSeeder extends Seeder
         $manager = Admin::firstOrCreate(
             ['email' => 'manager@gwaylefresh.com'],
             [
-                'name' => 'مدير المبيعات',
-                'password' => bcrypt('password123'),
-                'phone' => '01234567891',
-                'role' => 'manager',
+                'name'      => 'مدير المبيعات',
+                'password'  => bcrypt('password123'),
+                'phone'     => '01234567891',
+                'role'      => 'manager',
                 'is_active' => true,
             ]
         );
@@ -159,10 +161,10 @@ class AdminRolePermissionSeeder extends Seeder
         $operator = Admin::firstOrCreate(
             ['email' => 'operator@gwaylefresh.com'],
             [
-                'name' => 'مشغل النظام',
-                'password' => bcrypt('password123'),
-                'phone' => '01234567892',
-                'role' => 'operator',
+                'name'      => 'مشغل النظام',
+                'password'  => bcrypt('password123'),
+                'phone'     => '01234567892',
+                'role'      => 'operator',
                 'is_active' => true,
             ]
         );
