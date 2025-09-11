@@ -10,6 +10,8 @@ class Admin extends Authenticatable
 {
     use HasFactory, Notifiable, HasRoles;
 
+    protected $guard_name = 'admin';
+
     protected $fillable = [
         'name',
         'email',
@@ -31,19 +33,11 @@ class Admin extends Authenticatable
     ];
 
     /**
-     * Check if admin has specific role
+     * Check if admin has specific role (legacy method)
      */
-    public function hasRole(string $role): bool
+    public function hasLegacyRole(string $role): bool
     {
         return $this->role === $role;
-    }
-
-    /**
-     * Check if admin is super admin
-     */
-    public function isSuperAdmin(): bool
-    {
-        return $this->role === 'super_admin';
     }
 
     /**
@@ -68,5 +62,21 @@ class Admin extends Authenticatable
     public function scopeRole($query, string $role)
     {
         return $query->where('role', $role);
+    }
+
+    /**
+     * Check if admin has permission (with admin guard)
+     */
+    public function hasPermission(string $permission): bool
+    {
+        return $this->can($permission);
+    }
+
+    /**
+     * Check if admin is super admin
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->hasRole('super_admin');
     }
 }

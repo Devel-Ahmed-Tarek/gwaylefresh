@@ -78,6 +78,17 @@
                     </a>
                 </li>
 
+                <!-- Roles & Permissions -->
+                @if (auth('admin')->user()->can('roles.view'))
+                    <li class="pc-item">
+                        <a href="{{ route('admin.roles-permissions.index') }}"
+                            class="pc-link {{ request()->routeIs('admin.roles-permissions.*') ? 'active' : '' }}">
+                            <span class="pc-micon"><i class="fas fa-shield-alt"></i></span>
+                            <span class="pc-mtext">الأدوار والصلاحيات</span>
+                        </a>
+                    </li>
+                @endif
+
             </ul>
         </div>
 

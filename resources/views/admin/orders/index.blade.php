@@ -16,15 +16,21 @@
                             </div>
                         </div>
                         <div class="col-md-6 text-end">
-                            <a href="{{ route('admin.orders.create') }}" class="btn btn-primary">
-                                <i class="ti ti-plus"></i> إنشاء طلب جديد
-                            </a>
-                            <a href="{{ route('admin.orders.quick-create') }}" class="btn btn-success">
-                                <i class="ti ti-bolt"></i> إضافة طلب سريع
-                            </a>
-                            <a href="{{ route('admin.orders.statistics') }}" class="btn btn-info">
-                                <i class="ti ti-chart-bar"></i> الإحصائيات
-                            </a>
+                            @if (auth('admin')->user()->can('orders.create'))
+                                <a href="{{ route('admin.orders.create') }}" class="btn btn-primary">
+                                    <i class="ti ti-plus"></i> إنشاء طلب جديد
+                                </a>
+                            @endif
+                            @if (auth('admin')->user()->can('orders.quick_create'))
+                                <a href="{{ route('admin.orders.quick-create') }}" class="btn btn-success">
+                                    <i class="ti ti-bolt"></i> إضافة طلب سريع
+                                </a>
+                            @endif
+                            @if (auth('admin')->user()->can('orders.statistics'))
+                                <a href="{{ route('admin.orders.statistics') }}" class="btn btn-info">
+                                    <i class="ti ti-chart-bar"></i> الإحصائيات
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -148,7 +154,7 @@
                                                         <div class="d-flex align-items-center">
                                                             <span class="badge badge-{{ $order->order_type }} me-2"
                                                                 style="color: #fff !important; background-color: {{ $order->order_type == 'individual' ? '#6f42c1' : ($order->order_type == 'box' ? '#fd7e14' : ($order->order_type == 'subscription' ? '#20c997' : ($order->order_type == 'delivery' ? '#0d6efd' : '#6c757d'))) }} !important;">{{ $order->order_type_name_ar }}</span>
-                                                            @if ($order->status == 'pending')
+                                                            @if (auth('admin')->user()->can('orders.update_type') && $order->status == 'pending')
                                                                 <form method="POST"
                                                                     action="{{ route('admin.orders.update-type', $order) }}"
                                                                     style="display: inline;">
@@ -176,7 +182,9 @@
                                                                 style="color: {{ $order->status == 'warning' ? '#212529' : '#fff' }} !important; background-color: {{ $order->status == 'delivered' ? '#28a745' : ($order->status == 'cancelled' ? '#dc3545' : ($order->status == 'pending' ? '#ffc107' : ($order->status == 'confirmed' ? '#007bff' : ($order->status == 'preparing' ? '#17a2b8' : '#6c757d')))) }} !important;">
                                                                 {{ $order->status_name_ar }}
                                                             </span>
-                                                            @if ($order->status != 'cancelled' && $order->status != 'delivered')
+                                                            @if (auth('admin')->user()->can('orders.update_status') &&
+                                                                    $order->status != 'cancelled' &&
+                                                                    $order->status != 'delivered')
                                                                 <form method="POST"
                                                                     action="{{ route('admin.orders.update-status', $order) }}"
                                                                     style="display: inline;">
@@ -213,22 +221,26 @@
                                                     </td>
                                                     <td>
                                                         <div class="btn-group" role="group">
-                                                            <a href="{{ route('admin.orders.show', $order) }}"
-                                                                class="btn btn-sm btn-info" title="عرض">
-                                                                <i class="fas fa-eye"></i>
-                                                            </a>
-                                                            @if ($order->can_be_modified)
+                                                            @if (auth('admin')->user()->can('orders.view'))
+                                                                <a href="{{ route('admin.orders.show', $order) }}"
+                                                                    class="btn btn-sm btn-info" title="عرض">
+                                                                    <i class="fas fa-eye"></i>
+                                                                </a>
+                                                            @endif
+                                                            @if (auth('admin')->user()->can('orders.edit') && $order->can_be_modified)
                                                                 <a href="{{ route('admin.orders.edit', $order) }}"
                                                                     class="btn btn-sm btn-warning" title="تعديل">
                                                                     <i class="fas fa-edit"></i>
                                                                 </a>
                                                             @endif
-                                                            <a href="{{ route('admin.orders.print', $order) }}"
-                                                                class="btn btn-sm btn-secondary" title="طباعة"
-                                                                target="_blank">
-                                                                <i class="fas fa-print"></i>
-                                                            </a>
-                                                            @if ($order->can_be_cancelled)
+                                                            @if (auth('admin')->user()->can('orders.print'))
+                                                                <a href="{{ route('admin.orders.print', $order) }}"
+                                                                    class="btn btn-sm btn-secondary" title="طباعة"
+                                                                    target="_blank">
+                                                                    <i class="fas fa-print"></i>
+                                                                </a>
+                                                            @endif
+                                                            @if (auth('admin')->user()->can('orders.update_status') && $order->can_be_cancelled)
                                                                 <button type="button" class="btn btn-sm btn-danger"
                                                                     onclick="cancelOrder({{ $order->id }})"
                                                                     title="إلغاء">

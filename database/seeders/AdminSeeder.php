@@ -26,7 +26,7 @@ class AdminSeeder extends Seeder
                 'email'     => 'sales@gwaylefresh.com',
                 'password'  => Hash::make('sales123'),
                 'phone'     => '01234567891',
-                'role'      => 'admin',
+                'role'      => 'manager',
                 'is_active' => true,
             ],
             [
@@ -40,10 +40,15 @@ class AdminSeeder extends Seeder
         ];
 
         foreach ($admins as $adminData) {
-            Admin::firstOrCreate(
+            $admin = Admin::firstOrCreate(
                 ['email' => $adminData['email']],
                 $adminData
             );
+
+            // تعيين الدور إذا لم يكن موجوداً
+            if (! $admin->hasRole($adminData['role'])) {
+                $admin->assignRole($adminData['role']);
+            }
         }
     }
 }

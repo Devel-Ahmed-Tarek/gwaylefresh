@@ -18,7 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('phone')->nullable();
-            $table->enum('role', ['super_admin', 'admin', 'manager'])->default('admin');
+            $table->enum('role', ['super_admin', 'admin', 'manager', 'operator', 'viewer'])->default('admin');
             $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();

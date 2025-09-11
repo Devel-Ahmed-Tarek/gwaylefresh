@@ -35,6 +35,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/stats', [DashboardController::class, 'getStats'])->name('dashboard.stats');
 
+        // Test Permissions
+        Route::get('/test-permissions', function () {
+            return view('admin.test-permissions');
+        })->name('test-permissions');
+
         // Profile
         Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
         Route::put('/profile', [DashboardController::class, 'updateProfile'])->name('profile.update');
@@ -86,5 +91,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Delivery Zones
         Route::resource('delivery-zones', DeliveryZoneController::class);
+
+        // Roles & Permissions Management
+        Route::prefix('roles-permissions')->name('roles-permissions.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\RolePermissionController::class, 'index'])->name('index');
+            Route::get('/roles/{role}/edit', [\App\Http\Controllers\Admin\RolePermissionController::class, 'editRole'])->name('edit-role');
+            Route::put('/roles/{role}', [\App\Http\Controllers\Admin\RolePermissionController::class, 'updateRole'])->name('update-role');
+            Route::get('/roles/create', [\App\Http\Controllers\Admin\RolePermissionController::class, 'createRole'])->name('create-role');
+            Route::post('/roles', [\App\Http\Controllers\Admin\RolePermissionController::class, 'storeRole'])->name('store-role');
+            Route::delete('/roles/{role}', [\App\Http\Controllers\Admin\RolePermissionController::class, 'destroyRole'])->name('destroy-role');
+
+            Route::get('/admins/{admin}/edit', [\App\Http\Controllers\Admin\RolePermissionController::class, 'editAdmin'])->name('edit-admin');
+            Route::put('/admins/{admin}', [\App\Http\Controllers\Admin\RolePermissionController::class, 'updateAdmin'])->name('update-admin');
+
+            Route::get('/permissions/create', [\App\Http\Controllers\Admin\RolePermissionController::class, 'createPermission'])->name('create-permission');
+            Route::post('/permissions', [\App\Http\Controllers\Admin\RolePermissionController::class, 'storePermission'])->name('store-permission');
+            Route::delete('/permissions/{permission}', [\App\Http\Controllers\Admin\RolePermissionController::class, 'destroyPermission'])->name('destroy-permission');
+        });
     });
 });
